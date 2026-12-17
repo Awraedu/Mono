@@ -19,6 +19,7 @@ val audioTools = listOf(
         icon = TablerIcons.Volume,
         category = ToolCategory.AUDIO,
         route = "decibel_meter",
+        isPremium = true,
         content = { onBackClick -> DecibelMeterScreen(onBackClick = onBackClick) }
     ),
     Tool(
@@ -29,6 +30,7 @@ val audioTools = listOf(
         icon = TablerIcons.Music,
         category = ToolCategory.AUDIO,
         route = "chord_detector",
+        isPremium = true,
         content = { onBackClick -> ChordDetectorScreen(onBackClick = onBackClick) }
     ),
     Tool(
@@ -49,6 +51,7 @@ val audioTools = listOf(
         icon = TablerIcons.WaveSine,
         category = ToolCategory.AUDIO,
         route = "hertz_generator",
+        isPremium = true,
         content = { onBackClick -> HertzGeneratorScreen(onBackClick = onBackClick) }
     ),
     Tool(
@@ -59,6 +62,7 @@ val audioTools = listOf(
         icon = TablerIcons.Activity,
         category = ToolCategory.AUDIO,
         route = "bpm_detector",
+        isPremium = true,
         content = { onBackClick -> BpmDetectorScreen(onBackClick = onBackClick) }
     )
 )

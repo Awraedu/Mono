@@ -11,5 +11,6 @@ data class Tool(
     val category: ToolCategory,
     val route: String,
     val tagline: String = category.displayName,
+    val isPremium: Boolean = false,
     val content: @Composable (onBackClick: () -> Unit) -> Unit
 )

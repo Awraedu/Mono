@@ -27,6 +27,7 @@ val financeTools = listOf(
         icon = TablerIcons.ReceiptTax,
         category = ToolCategory.FINANCE,
         route = "tax_calculator",
+        isPremium = true,
         content = { onBackClick -> TaxCalculatorScreen(onBackClick = onBackClick) }
     ),
     Tool(
@@ -37,6 +38,7 @@ val financeTools = listOf(
         icon = TablerIcons.ChartPie,
         category = ToolCategory.FINANCE,
         route = "roi_calculator",
+        isPremium = true,
         content = { onBackClick -> RoiCalculatorScreen(onBackClick = onBackClick) }
     ),
     Tool(
@@ -47,6 +49,7 @@ val financeTools = listOf(
         icon = TablerIcons.Wallet,
         category = ToolCategory.FINANCE,
         route = "budget_tracker",
+        isPremium = true,
         content = { onBackClick -> BudgetTrackerScreen(onBackClick = onBackClick) }
     )
 )

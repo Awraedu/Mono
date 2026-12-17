@@ -40,6 +40,7 @@ val travelTools = listOf(
         icon = Icons.Outlined.Terrain,
         category = ToolCategory.TRAVEL,
         route = "altimeter",
+        isPremium = true,
         content = { onBackClick -> AltimeterScreen(onBackClick = onBackClick) }
     ),
     Tool(
@@ -60,6 +61,7 @@ val travelTools = listOf(
         icon = TablerIcons.Language,
         category = ToolCategory.TRAVEL,
         route = "translator",
+        isPremium = true,
         content = { onBackClick -> TranslatorScreen(onBackClick = onBackClick) }
     ),
     Tool(

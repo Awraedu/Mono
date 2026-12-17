@@ -36,8 +36,8 @@ import compose.icons.tablericons.ArrowLeft
 import compose.icons.tablericons.Search
 
 enum class LibraryTab(val title: String) {
-    Essentials("Essentials"),
-    All("All")
+    All("All"),
+    Premium("Premium")
 }
 
 @Composable
@@ -61,7 +61,7 @@ fun LibraryTopBar(
             onClick = onBackClick,
         )
 
-        // Center Segmented Switcher (Essentials / All)
+        // Center Segmented Switcher (All / Premium)
         SegmentedSlidingSwitcher(
             selectedTab = selectedTab,
             onTabSelected = onTabSelected,
@@ -97,7 +97,7 @@ fun SegmentedSlidingSwitcher(
 
         // Animated Offset X for active sliding pill
         val animatedIndicatorOffset by animateDpAsState(
-            targetValue = if (selectedTab == LibraryTab.Essentials) 0.dp else tabWidth,
+            targetValue = if (selectedTab == LibraryTab.All) 0.dp else tabWidth,
             animationSpec = spring(
                 dampingRatio = Spring.DampingRatioLowBouncy,
                 stiffness = Spring.StiffnessMediumLow,

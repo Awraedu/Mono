@@ -49,6 +49,7 @@ val measurementTools = listOf(
         icon = TablerIcons.Anchor,
         category = ToolCategory.MEASUREMENT,
         route = "plumb_bob",
+        isPremium = true,
         content = { onBackClick -> PlumbBobScreen(onBackClick = onBackClick) }
     ),
     Tool(
@@ -59,6 +60,7 @@ val measurementTools = listOf(
         icon = TablerIcons.Activity,
         category = ToolCategory.MEASUREMENT,
         route = "seismograph",
+        isPremium = true,
         content = { onBackClick -> SeismographScreen(onBackClick = onBackClick) }
     ),
     Tool(
@@ -69,6 +71,7 @@ val measurementTools = listOf(
         icon = TablerIcons.ToggleLeft,
         category = ToolCategory.MEASUREMENT,
         route = "metal_detector",
+        isPremium = true,
         content = { onBackClick -> MetalDetectorScreen(onBackClick = onBackClick) }
     )
 )

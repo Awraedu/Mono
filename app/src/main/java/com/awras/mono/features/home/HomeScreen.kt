@@ -4,8 +4,6 @@ import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -29,9 +27,9 @@ import kotlinx.coroutines.delay
 @Composable
 fun HomeScreen(
     onExploreClick: () -> Unit,
+    onSettingsClick: () -> Unit,
     onToolClick: (Tool) -> Unit
 ) {
-    val scrollState = rememberScrollState()
     val isDark = isSystemInDarkTheme()
     val haptics = LocalTactileFeedback.current
     val tools by ToolManager.tools.collectAsState()
@@ -64,8 +62,11 @@ fun HomeScreen(
                     )
                 },
                 actions = {
-                    AppBarButton(icon = TablerIcons.Search, onClick = {})
-                    AppBarButton(icon = TablerIcons.Settings, onClick = {})
+                    AppBarButton(icon = TablerIcons.Search, onClick = { onExploreClick() })
+                    AppBarButton(icon = TablerIcons.Settings, onClick = {
+                        haptics.click()
+                        onSettingsClick()
+                    })
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background,
@@ -79,114 +80,116 @@ fun HomeScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .verticalScroll(scrollState)
-                .padding(horizontal = 24.dp),
+                .padding(horizontal = 20.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.Bottom
         ) {
-            Spacer(modifier = Modifier.height(120.dp))
-
-            // Animated Cascading Header Section
-            Box(modifier = Modifier.height(64.dp), contentAlignment = Alignment.BottomStart) {
-                AnimatedContent(
-                    targetState = headerState,
-                    transitionSpec = {
-                        slideInVertically(
-                            animationSpec = spring(
-                                stiffness = Spring.StiffnessLow,
-                                dampingRatio = Spring.DampingRatioLowBouncy
+            // Header & Subtitle Section
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Box(modifier = Modifier.height(52.dp), contentAlignment = Alignment.BottomStart) {
+                    AnimatedContent(
+                        targetState = headerState,
+                        transitionSpec = {
+                            slideInVertically(
+                                animationSpec = spring(
+                                    stiffness = Spring.StiffnessLow,
+                                    dampingRatio = Spring.DampingRatioLowBouncy
+                                )
+                            ) { it } + fadeIn() togetherWith 
+                            slideOutVertically(
+                                animationSpec = spring(stiffness = Spring.StiffnessMedium)
+                            ) { -it } + fadeOut()
+                        },
+                        label = "CascadingHeader"
+                    ) { targetState ->
+                        when (targetState) {
+                            0 -> CascadingLetterText(
+                                prefix = "Hi ",
+                                accent = "Dagi",
+                                suffix = ",",
+                                accentBrush = Brush.linearGradient(listOf(Color(0xFFFF0055), Color(0xFFFF9900)))
                             )
-                        ) { it } + fadeIn() togetherWith 
-                        slideOutVertically(
-                            animationSpec = spring(stiffness = Spring.StiffnessMedium)
-                        ) { -it } + fadeOut()
-                    },
-                    label = "CascadingHeader"
-                ) { targetState ->
-                    when (targetState) {
-                        0 -> CascadingLetterText(
-                            prefix = "Hi ",
-                            accent = "Dagi",
-                            suffix = ",",
-                            accentBrush = Brush.linearGradient(listOf(Color(0xFFFF0055), Color(0xFFFF9900)))
-                        )
-                        1 -> CascadingLetterText(
-                            accent = "Welcome",
-                            suffix = ",",
-                            accentBrush = Brush.linearGradient(listOf(Color(0xFF8E2DE2), Color(0xFF4A00E0)))
-                        )
-                        else -> CascadingLetterText(
-                            accent = "${tools.size}",
-                            suffix = " Tools.",
-                            accentBrush = Brush.linearGradient(listOf(Color(0xFF10A37F), Color(0xFF00FF66)))
-                        )
+                            1 -> CascadingLetterText(
+                                accent = "Welcome",
+                                suffix = ",",
+                                accentBrush = Brush.linearGradient(listOf(Color(0xFF8E2DE2), Color(0xFF4A00E0)))
+                            )
+                            else -> CascadingLetterText(
+                                accent = "${tools.size}",
+                                suffix = " Tools.",
+                                accentBrush = Brush.linearGradient(listOf(Color(0xFF10A37F), Color(0xFF00FF66)))
+                            )
+                        }
                     }
                 }
+                
+                Text(
+                    text = "READY WHEN YOU ARE.",
+                    style = MaterialTheme.typography.headlineLarge,
+                    fontWeight = FontWeight.Bold,
+                    lineHeight = 38.sp,
+                    letterSpacing = 0.sp
+                )
             }
-            
-            Text(
-                text = "READY WHEN YOU ARE.",
-                style = MaterialTheme.typography.displayMedium,
-                fontWeight = FontWeight.Bold,
-                lineHeight = 52.sp,
-                letterSpacing = 0.sp
-            )
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(24.dp))
 
             // Priority Tools Section
-            Text(
-                text = "PRIORITY TOOLS",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 1.2.sp
-            )
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            val rulerTool = remember(tools) { tools.find { it.id == "onscreen-ruler" } }
-            val levelTool = remember(tools) { tools.find { it.id == "spirit-level" } }
-            val metalTool = remember(tools) { tools.find { it.id == "metal-detector" } }
-            val converterTool = remember(tools) { tools.find { it.id == "unit-converter" } }
-
-            Row(modifier = Modifier.fillMaxWidth()) {
-                ToolCard(
-                    category = rulerTool?.tagline ?: "LINEAR SCALE",
-                    title = "Ruler",
-                    icon = TablerIcons.Ruler,
-                    onClick = { rulerTool?.let { onToolClick(it) } },
-                    modifier = Modifier.weight(1f)
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = "PRIORITY TOOLS",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 1.2.sp
                 )
-                Spacer(modifier = Modifier.width(16.dp))
-                ToolCard(
-                    category = levelTool?.tagline ?: "BULLSEYE LEVEL",
-                    title = "Level",
-                    icon = TablerIcons.ViewportWide,
-                    onClick = { levelTool?.let { onToolClick(it) } },
-                    modifier = Modifier.weight(1f)
-                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                val rulerTool = remember(tools) { tools.find { it.id == "onscreen-ruler" } }
+                val levelTool = remember(tools) { tools.find { it.id == "spirit-level" } }
+                val metalTool = remember(tools) { tools.find { it.id == "metal-detector" } }
+                val converterTool = remember(tools) { tools.find { it.id == "unit-converter" } }
+
+                Row(modifier = Modifier.fillMaxWidth()) {
+                    ToolCard(
+                        category = rulerTool?.tagline ?: "LINEAR SCALE",
+                        title = "Ruler",
+                        icon = TablerIcons.Ruler,
+                        onClick = { rulerTool?.let { onToolClick(it) } },
+                        modifier = Modifier.weight(1f)
+                    )
+                    Spacer(modifier = Modifier.width(12.dp))
+                    ToolCard(
+                        category = levelTool?.tagline ?: "BULLSEYE LEVEL",
+                        title = "Level",
+                        icon = TablerIcons.ViewportWide,
+                        onClick = { levelTool?.let { onToolClick(it) } },
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+                Spacer(modifier = Modifier.height(12.dp))
+                Row(modifier = Modifier.fillMaxWidth()) {
+                    ToolCard(
+                        category = metalTool?.tagline ?: "MAGNETIC FLUX",
+                        title = "Metal",
+                        icon = TablerIcons.ToggleLeft,
+                        onClick = { metalTool?.let { onToolClick(it) } },
+                        modifier = Modifier.weight(1f)
+                    )
+                    Spacer(modifier = Modifier.width(12.dp))
+                    ToolCard(
+                        category = converterTool?.tagline ?: "UNIT CONVERTER",
+                        title = "Convert",
+                        icon = TablerIcons.Exchange,
+                        onClick = { converterTool?.let { onToolClick(it) } },
+                        modifier = Modifier.weight(1f)
+                    )
+                }
             }
-            Spacer(modifier = Modifier.height(16.dp))
-            Row(modifier = Modifier.fillMaxWidth()) {
-                ToolCard(
-                    category = metalTool?.tagline ?: "MAGNETIC FLUX",
-                    title = "Metal",
-                    icon = TablerIcons.ToggleLeft,
-                    onClick = { metalTool?.let { onToolClick(it) } },
-                    modifier = Modifier.weight(1f)
-                )
-                Spacer(modifier = Modifier.width(16.dp))
-                ToolCard(
-                    category = converterTool?.tagline ?: "UNIT CONVERTER",
-                    title = "Convert",
-                    icon = TablerIcons.Exchange,
-                    onClick = { converterTool?.let { onToolClick(it) } },
-                    modifier = Modifier.weight(1f)
-                )
-            }
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(24.dp))
 
+            // Bottom Explore Button
             Button(
                 onClick = {
                     haptics.impact()
@@ -203,7 +206,9 @@ fun HomeScreen(
                 elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp)
             ) {
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 8.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -219,8 +224,6 @@ fun HomeScreen(
                     )
                 }
             }
-            
-            Spacer(modifier = Modifier.height(18.dp))
         }
     }
 }

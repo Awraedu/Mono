@@ -36,6 +36,7 @@ val gamesTools = listOf(
         category = ToolCategory.GAMES,
         route = "tetris",
         tagline = "Games",
+        isPremium = true,
         content = { onBackClick -> TetrisScreen(onBackClick) }
     ),
     Tool(
@@ -46,6 +47,7 @@ val gamesTools = listOf(
         category = ToolCategory.GAMES,
         route = "led-sign",
         tagline = "Games",
+        isPremium = true,
         content = { onBackClick -> LedSignScreen(onBackClick) }
     ),
     Tool(
@@ -56,6 +58,7 @@ val gamesTools = listOf(
         category = ToolCategory.GAMES,
         route = "snake",
         tagline = "Games",
+        isPremium = true,
         content = { onBackClick -> SnakeScreen(onBackClick) }
     )
 )

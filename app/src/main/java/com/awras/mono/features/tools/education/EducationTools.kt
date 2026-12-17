@@ -17,6 +17,7 @@ val educationTools = listOf(
         icon = TablerIcons.Atom2,
         category = ToolCategory.EDUCATION,
         route = "periodic_table",
+        isPremium = true,
         content = { onBackClick -> PeriodicTableScreen(onBackClick = onBackClick) },
     ),
     Tool(
@@ -27,6 +28,7 @@ val educationTools = listOf(
         icon = TablerIcons.Math,
         category = ToolCategory.EDUCATION,
         route = "formula_studio",
+        isPremium = true,
         content = { onBackClick -> FormulaStudioScreen(onBackClick = onBackClick) },
     ),
     Tool(

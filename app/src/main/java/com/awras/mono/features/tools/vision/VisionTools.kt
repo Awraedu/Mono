@@ -28,6 +28,7 @@ val visionTools = listOf(
         icon = TablerIcons.FileText,
         category = ToolCategory.VISION,
         route = "text_extractor",
+        isPremium = true,
         content = { onBackClick -> TextExtractorScreen(onBackClick = onBackClick) }
     ),
     Tool(
@@ -38,6 +39,7 @@ val visionTools = listOf(
         icon = TablerIcons.Stack,
         category = ToolCategory.VISION,
         route = "object_counter",
+        isPremium = true,
         content = { onBackClick -> ObjectCounterScreen(onBackClick = onBackClick) }
     ),
     Tool(
@@ -58,6 +60,7 @@ val visionTools = listOf(
         icon = TablerIcons.FileText,
         category = ToolCategory.VISION,
         route = "document_scanner",
+        isPremium = true,
         content = { onBackClick -> DocumentScannerScreen(onBackClick = onBackClick) }
     ),
     Tool(
