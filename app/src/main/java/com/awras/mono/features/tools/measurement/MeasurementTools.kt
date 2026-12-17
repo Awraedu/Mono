@@ -1,10 +1,7 @@
 package com.awras.mono.features.tools.measurement
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.SquareFoot
 import com.awras.mono.core.model.Tool
 import com.awras.mono.core.model.ToolCategory
-import com.awras.mono.features.tools.maths.ConverterScreen
 import compose.icons.TablerIcons
 import compose.icons.tablericons.Activity
 import compose.icons.tablericons.Anchor
@@ -73,15 +70,5 @@ val measurementTools = listOf(
         category = ToolCategory.MEASUREMENT,
         route = "metal_detector",
         content = { onBackClick -> MetalDetectorScreen(onBackClick = onBackClick) }
-    ),
-    Tool(
-        id = "unit-converter",
-        name = "Converter",
-        description = "Universal Unit Scale & Dimensional Converter with Built-in Numpad",
-        tagline = "UNIT SCALE",
-        icon = Icons.Default.SquareFoot,
-        category = ToolCategory.MEASUREMENT,
-        route = "unit_converter",
-        content = { onBackClick -> ConverterScreen(onBackClick = onBackClick) }
     )
 )

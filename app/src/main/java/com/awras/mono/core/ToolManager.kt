@@ -7,11 +7,13 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 object ToolManager {
-    private val _tools = MutableStateFlow<List<Tool>>(ToolRegistry.allTools)
+    private val _tools = MutableStateFlow<List<Tool>>(ToolRegistry.allTools.distinctBy { it.id })
     val tools: StateFlow<List<Tool>> = _tools.asStateFlow()
 
     fun registerTool(tool: Tool) {
-        _tools.value = _tools.value + tool
+        if (_tools.value.none { it.id == tool.id }) {
+            _tools.value = _tools.value + tool
+        }
     }
 
     fun getToolsByCategory(category: ToolCategory): List<Tool> {

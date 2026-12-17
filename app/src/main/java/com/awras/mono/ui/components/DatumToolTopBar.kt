@@ -1,6 +1,5 @@
 package com.awras.mono.ui.components
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -9,12 +8,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.awras.mono.ui.theme.appColors
 import com.kyant.capsule.ContinuousCapsule
 import compose.icons.TablerIcons
 import compose.icons.tablericons.ArrowLeft
@@ -50,8 +49,7 @@ fun DatumToolTopBar(
                 .weight(1f)
                 .height(56.dp),
             shape = ContinuousCapsule,
-            color = MaterialTheme.colorScheme.surface,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.15f))
+            color = MaterialTheme.colorScheme.surface
         ) {
             Row(
                 modifier = Modifier
@@ -60,7 +58,7 @@ fun DatumToolTopBar(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                // Tool Icon with Vibrant Orange Background
+                // Tool Icon Container
                 Box(
                     modifier = Modifier
                         .size(44.dp)
@@ -87,13 +85,13 @@ fun DatumToolTopBar(
                         fontWeight = FontWeight.Bold,
                         fontFamily = MaterialTheme.typography.labelSmall.fontFamily,
                         maxLines = 1,
-                        color = MaterialTheme.colorScheme.onSurface
+                        color = MaterialTheme.appColors.textPrimary
                     )
                     Text(
                         text = description,
                         style = MaterialTheme.typography.labelSmall,
                         fontSize = 11.sp,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+                        color = MaterialTheme.appColors.textSecondary,
                         maxLines = 1
                     )
                 }
