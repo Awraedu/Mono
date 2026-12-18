@@ -18,7 +18,7 @@ val LocalTactileFeedback = staticCompositionLocalOf<TactileFeedback> {
     error("No TactileFeedback provided")
 }
 
-class TactileFeedback(context: Context) {
+class TactileFeedback(context: Context, val enabled: Boolean = true) {
 
     private val vibrator: Vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         val vibratorManager = context.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager
@@ -31,6 +31,7 @@ class TactileFeedback(context: Context) {
     // 1. Light Tick: Fast, high-frequency "mechanical" switch
     @RequiresPermission(Manifest.permission.VIBRATE)
     fun tick() {
+        if (!enabled) return
         if (vibrator.hasVibrator()) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 vibrator.vibrate(VibrationEffect.createPredefined(VibrationEffect.EFFECT_TICK))
@@ -45,6 +46,7 @@ class TactileFeedback(context: Context) {
     // 2. Standard Click: Solid button engagement
     @RequiresPermission(Manifest.permission.VIBRATE)
     fun click() {
+        if (!enabled) return
         if (vibrator.hasVibrator()) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 vibrator.vibrate(VibrationEffect.createPredefined(VibrationEffect.EFFECT_CLICK))
@@ -59,6 +61,7 @@ class TactileFeedback(context: Context) {
     // 3. Heavy Impact: For major actions or "locking" into state
     @RequiresPermission(Manifest.permission.VIBRATE)
     fun impact() {
+        if (!enabled) return
         if (vibrator.hasVibrator()) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 vibrator.vibrate(VibrationEffect.createPredefined(VibrationEffect.EFFECT_HEAVY_CLICK))
@@ -73,6 +76,7 @@ class TactileFeedback(context: Context) {
     // 4. Success Pulse: Dual confirmation
     @RequiresPermission(Manifest.permission.VIBRATE)
     fun success() {
+        if (!enabled) return
         if (vibrator.hasVibrator()) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 vibrator.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 10, 50, 10), -1))

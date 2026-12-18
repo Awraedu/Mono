@@ -37,8 +37,6 @@ fun SettingsScreen(
     onThemeModeChange: (Int) -> Unit,
     hapticsEnabled: Boolean,
     onHapticsEnabledChange: (Boolean) -> Unit,
-    cornerRadiusDp: Int,
-    onCornerRadiusDpChange: (Int) -> Unit,
     onBackClick: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -93,13 +91,13 @@ fun SettingsScreen(
                 .fillMaxSize()
                 .padding(innerPadding),
             contentPadding = PaddingValues(horizontal = 20.dp, vertical = 14.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            // 1. Pro Membership & Developer Support Card
+            // 1. Pro Membership & Developer Support Card (Prominent Outer Rounding)
             item {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = ContinuousRoundedRectangle(20.dp),
+                    shape = ContinuousRoundedRectangle(24.dp),
                     color = MaterialTheme.colorScheme.surface,
                 ) {
                     Column(
@@ -225,7 +223,7 @@ fun SettingsScreen(
                 }
             }
 
-            // Card: Theme Mode
+            // Card: Appearance Theme
             item {
                 SettingCard {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -258,68 +256,6 @@ fun SettingsScreen(
                                     ),
                                     border = null,
                                     shape = RoundedCornerShape(10.dp)
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-
-            // Card: Variable Corner Radius
-            item {
-                SettingCard {
-                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            SettingTitle(icon = TablerIcons.Ruler2, title = "Corner Radius")
-                            Text(
-                                text = "${cornerRadiusDp} dp",
-                                style = MaterialTheme.typography.labelSmall,
-                                fontFamily = GeistMono,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.primary,
-                            )
-                        }
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        ) {
-                            Slider(
-                                value = cornerRadiusDp.toFloat(),
-                                onValueChange = {
-                                    onCornerRadiusDpChange(it.toInt())
-                                    haptics.tick()
-                                },
-                                valueRange = 8f..28f,
-                                steps = 19,
-                                colors = SliderDefaults.colors(
-                                    thumbColor = MaterialTheme.colorScheme.primary,
-                                    activeTrackColor = MaterialTheme.colorScheme.primary,
-                                ),
-                                modifier = Modifier.weight(1f),
-                            )
-
-                            // Live Preview Corner Tile
-                            Box(
-                                modifier = Modifier
-                                    .size(40.dp)
-                                    .background(
-                                        color = MaterialTheme.colorScheme.primary,
-                                        shape = ContinuousRoundedRectangle(cornerRadiusDp.dp),
-                                    ),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Text(
-                                    text = "$cornerRadiusDp",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onPrimary,
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 11.sp,
                                 )
                             }
                         }
@@ -545,11 +481,11 @@ private fun SettingCard(
                     Modifier.clickable(onClick = onClick)
                 } else Modifier
             ),
-        shape = ContinuousRoundedRectangle(20.dp),
+        shape = ContinuousRoundedRectangle(24.dp), // Prominent outer corner rounding matching Formula Studio cards
         color = MaterialTheme.colorScheme.surface,
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
+            modifier = Modifier.padding(18.dp),
             content = content
         )
     }

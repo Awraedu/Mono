@@ -23,14 +23,22 @@ val MaterialTheme.appColors: AppColors
 
 @Composable
 fun DatumTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(), // Defaults to system, dark recommended
+    themeMode: Int = 0, // 0 = System, 1 = Dark, 2 = Light
+    hapticsEnabled: Boolean = true,
     content: @Composable () -> Unit
 ) {
+    val darkTheme = when (themeMode) {
+        1 -> true
+        2 -> false
+        else -> isSystemInDarkTheme()
+    }
     val appColors = if (darkTheme) DarkColors else LightColors
     val colorScheme = if (darkTheme) DatumDarkColorScheme else DatumLightColorScheme
     val view = LocalView.current
     val context = LocalContext.current
-    val tactileFeedback = remember { TactileFeedback(context) }
+    val tactileFeedback = remember(hapticsEnabled, context) {
+        TactileFeedback(context, enabled = hapticsEnabled)
+    }
 
     if (!view.isInEditMode) {
         SideEffect {
@@ -46,7 +54,7 @@ fun DatumTheme(
 
     CompositionLocalProvider(
         LocalTactileFeedback provides tactileFeedback,
-        LocalAppColors provides appColors
+        LocalAppColors provides appColors,
     ) {
         MaterialTheme(
             colorScheme = colorScheme,

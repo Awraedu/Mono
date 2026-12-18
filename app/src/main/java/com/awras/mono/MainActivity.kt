@@ -28,12 +28,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             var themeMode by rememberSaveable { mutableIntStateOf(0) } // 0 = System, 1 = Dark, 2 = Light
             var hapticsEnabled by rememberSaveable { mutableStateOf(true) }
-            var cornerRadiusDp by rememberSaveable { mutableIntStateOf(20) }
 
             DatumTheme(
                 themeMode = themeMode,
                 hapticsEnabled = hapticsEnabled,
-                cornerRadiusDp = cornerRadiusDp,
             ) {
                 var showSplash by remember { mutableStateOf(true) }
                 var currentScreen by remember { mutableStateOf("home") }
@@ -77,8 +75,6 @@ class MainActivity : ComponentActivity() {
                                     onThemeModeChange = { themeMode = it },
                                     hapticsEnabled = hapticsEnabled,
                                     onHapticsEnabledChange = { hapticsEnabled = it },
-                                    cornerRadiusDp = cornerRadiusDp,
-                                    onCornerRadiusDpChange = { cornerRadiusDp = it },
                                     onBackClick = { currentScreen = "home" }
                                 )
                             }
